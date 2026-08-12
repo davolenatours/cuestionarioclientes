@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cuéntanos tu experiencia — Davolena Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #D4654A;
+    --coral-light: #F2E0DA;
+    --navy: #1C2D4A;
+    --navy-soft: #3A4D6B;
+    --sand: #FBF7F3;
+    --white: #FFFFFF;
+    --gray-100: #F5F1ED;
+    --gray-200: #E8E2DB;
+    --gray-400: #A69E94;
+    --gray-600: #6B6359;
+    --success: #3A8A6D;
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--sand);
+    color: var(--navy);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 36px 0 28px;
+  }
+
+  .header-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header-logo span { color: var(--coral); }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--gray-600);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .intro-text {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--gray-600);
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  /* Progress */
+  .progress-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 32px;
+    padding: 0 4px;
+  }
+
+  .progress-segment {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gray-200);
+    transition: background 0.4s ease;
+  }
+
+  .progress-segment.active { background: var(--coral); }
+  .progress-segment.done { background: var(--success); }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+  }
+
+  /* Cards / Sections */
+  .step { display: none; }
+  .step.active { display: block; }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(28,45,74,0.06);
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  /* Form elements */
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  /* Pill selectors */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--white);
+  }
+
+  .pill:hover { border-color: var(--coral); }
+  .pill.selected {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--white);
+  }
+
+  .pill input { display: none; }
+
+  /* Checkbox pills */
+  .pill-check.selected {
+    background: var(--coral-light);
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  /* Text inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--coral);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236B6359' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+
+  /* Star rating */
+  .stars {
+    display: flex;
+    gap: 8px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .star {
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--gray-200);
+    transition: color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .star:hover, .star.active { color: #F0B429; }
+  .star:hover ~ .star { color: #F0B429; }
+
+  /* NPS Scale */
+  .nps-row {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .nps-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--white);
+  }
+
+  .nps-btn.selected {
+    color: var(--white);
+  }
+
+  .nps-btn.selected.low { background: #D4654A; border-color: #D4654A; }
+  .nps-btn.selected.mid { background: #E8A44A; border-color: #E8A44A; }
+  .nps-btn.selected.high { background: #3A8A6D; border-color: #3A8A6D; }
+
+  .nps-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--gray-400);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-primary {
+    background: var(--coral);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: #C05A42; }
+  .btn-primary:disabled {
+    background: var(--gray-200);
+    color: var(--gray-400);
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: var(--gray-100);
+    color: var(--navy-soft);
+    flex: 0.5;
+  }
+  .btn-secondary:hover { background: var(--gray-200); }
+
+  /* Thank you screen */
+  .thank-you {
+    text-align: center;
+    padding: 48px 20px;
+  }
+
+  .thank-you-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    color: white;
+  }
+
+  .thank-you h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .thank-you p {
+    font-size: 15px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* Sending state */
+  .sending-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(251,247,243,0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .sending-overlay.show { display: flex; }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--coral);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-bottom: 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .sending-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy-soft);
+  }
+
+  /* Other input toggle */
+  .other-input {
+    display: none;
+    margin-top: 10px;
+  }
+  .other-input.show { display: block; }
+
+  /* Error */
+  .field-error {
+    font-size: 12px;
+    color: var(--coral);
+    margin-top: 6px;
+    display: none;
+  }
+
+  @media (max-width: 380px) {
+    .container { padding: 0 14px 32px; }
+    .card { padding: 22px 18px; }
+    .card-title { font-size: 20px; }
+    .nps-btn { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">Davolena <span>Tours</span></div>
+    <div class="header-sub">Tu experiencia importa</div>
+  </div>
+
+  <p class="intro-text">
+    Queremos conocerte mejor para seguir mejorando nuestro servicio.
+    Solo te tomará <strong>3 minutos</strong>.
+  </p>
+
+  <!-- Progress bar -->
+  <div class="progress-bar">
+    <div class="progress-segment active" data-step="0"></div>
+    <div class="progress-segment" data-step="1"></div>
+    <div class="progress-segment" data-step="2"></div>
+    <div class="progress-segment" data-step="3"></div>
+    <div class="progress-segment" data-step="4"></div>
+  </div>
+
+  <!-- ==================== STEP 1: Perfil ==================== -->
+  <div class="step active" data-step="0">
+    <div class="card">
+      <div class="step-label">Paso 1 de 5</div>
+      <h2 class="card-title">Sobre tu viaje</h2>
+      <p class="card-desc">Cuéntanos un poco sobre ti y tu experiencia de viaje.</p>
+
+      <div class="field">
+        <label class="field-label">¿Con quién viajaste?</label>
+        <div class="pills" data-name="con_quien">
+          <label class="pill"><input type="radio" name="con_quien" value="En pareja">En pareja</label>
+          <label class="pill"><input type="radio" name="con_quien" value="En familia">En familia</label>
+          <label class="pill"><input type="radio" name="con_quien" value="Con amigos">Con amigos</label>
+          <label class="pill"><input type="radio" name="con_quien" value="Solo/a">Solo/a</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Cuántas personas viajaron en total?</label>
+        <select name="cuantas_personas">
+          <option value="">Selecciona...</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3-4">3 a 4 personas</option>
+          <option value="5-6">5 a 6 personas</option>
+          <option value="7+">7 o más personas</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿En qué rango de edad estás?</label>
+        <div class="pills" data-name="edad">
+          <label class="pill"><input type="radio" name="edad" value="18-25">18–25</label>
+          <label class="pill"><input type="radio" name="edad" value="26-35">26–35</label>
+          <label class="pill"><input type="radio" name="edad" value="36-45">36–45</label>
+          <label class="pill"><input type="radio" name="edad" value="46-55">46–55</label>
+          <label class="pill"><input type="radio" name="edad" value="56+">56+</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Cuál fue el motivo principal de tu viaje?</label>
+        <div class="pills" data-name="motivo">
+          <label class="pill"><input type="radio" name="motivo" value="Vacaciones">Vacaciones</label>
+          <label class="pill"><input type="radio" name="motivo" value="Luna de miel">Luna de miel</label>
+          <label class="pill"><input type="radio" name="motivo" value="Cumpleaños">Cumpleaños</label>
+          <label class="pill"><input type="radio" name="motivo" value="Celebración especial">Celebración especial</label>
+          <label class="pill"><input type="radio" name="motivo" value="Negocios">Negocios</label>
+          <label class="pill"><input type="radio" name="motivo" value="Otro">Otro</label>
+        </div>
+        <div class="other-input" id="motivo-otro">
+          <input type="text" name="motivo_otro" placeholder="¿Cuál fue el motivo?">
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="nextStep()">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 2: Cómo llegó ==================== -->
+  <div class="step" data-step="1">
+    <div class="card">
+      <div class="step-label">Paso 2 de 5</div>
+      <h2 class="card-title">¿Cómo nos encontraste?</h2>
+      <p class="card-desc">Nos ayuda mucho saber cómo llegaste a Davolena.</p>
+
+      <div class="field">
+        <label class="field-label">¿Cómo te enteraste de Davolena Tours?</label>
+        <div class="pills" data-name="como_llego">
+          <label class="pill"><input type="radio" name="como_llego" value="Recomendación de alguien">Recomendación de alguien</label>
+          <label class="pill"><input type="radio" name="como_llego" value="Redes sociales">Redes sociales</label>
+          <label class="pill"><input type="radio" name="como_llego" value="Búsqueda en Google">Búsqueda en Google</label>
+          <label class="pill"><input type="radio" name="como_llego" value="Conozco a Daniela">Conozco a Daniela</label>
+          <label class="pill"><input type="radio" name="como_llego" value="Publicidad">Publicidad</label>
+          <label class="pill"><input type="radio" name="como_llego" value="Otro">Otro</label>
+        </div>
+        <div class="other-input" id="como_llego-otro">
+          <input type="text" name="como_llego_otro" placeholder="¿Cómo nos encontraste?">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Era tu primera vez comprando con una agencia de viajes?</label>
+        <div class="pills" data-name="primera_vez_agencia">
+          <label class="pill"><input type="radio" name="primera_vez_agencia" value="Sí, primera vez">Sí, primera vez</label>
+          <label class="pill"><input type="radio" name="primera_vez_agencia" value="No, ya había usado otras">Ya usé otras antes</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Era tu primer viaje al exterior?</label>
+        <div class="pills" data-name="primer_viaje_exterior">
+          <label class="pill"><input type="radio" name="primer_viaje_exterior" value="Sí">Sí</label>
+          <label class="pill"><input type="radio" name="primer_viaje_exterior" value="No">No</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+      <button class="btn btn-primary" onclick="nextStep()">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 3: Por qué eligió ==================== -->
+  <div class="step" data-step="2">
+    <div class="card">
+      <div class="step-label">Paso 3 de 5</div>
+      <h2 class="card-title">¿Por qué Davolena?</h2>
+      <p class="card-desc">Tu opinión nos ayuda a entender qué hacemos bien.</p>
+
+      <div class="field">
+        <label class="field-label">¿Qué fue lo que te llevó a elegir Davolena sobre otras opciones?</label>
+        <textarea name="por_que_davolena" placeholder="Cuéntanos en tus palabras..."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Qué aspectos valoraste más? (puedes elegir varios)</label>
+        <div class="pills" data-name="aspectos_valorados">
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Atención personalizada">Atención personalizada</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Buenos precios">Buenos precios</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Conocimiento de destinos">Conocimiento de destinos</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Confianza">Confianza</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Facilidad de comunicación">Facilidad de comunicación</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Rapidez en la respuesta">Rapidez en la respuesta</label>
+          <label class="pill pill-check"><input type="checkbox" name="aspectos_valorados" value="Acompañamiento durante el viaje">Acompañamiento durante el viaje</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+      <button class="btn btn-primary" onclick="nextStep()">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 4: Detalles del viaje ==================== -->
+  <div class="step" data-step="3">
+    <div class="card">
+      <div class="step-label">Paso 4 de 5</div>
+      <h2 class="card-title">Tu viaje con nosotros</h2>
+      <p class="card-desc">Cuéntanos un poco sobre el viaje que hiciste.</p>
+
+      <div class="field">
+        <label class="field-label">¿A qué destino viajaste?</label>
+        <div class="pills" data-name="destino">
+          <label class="pill"><input type="radio" name="destino" value="Punta Cana">Punta Cana</label>
+          <label class="pill"><input type="radio" name="destino" value="Cancún">Cancún</label>
+          <label class="pill"><input type="radio" name="destino" value="Curazao">Curazao</label>
+          <label class="pill"><input type="radio" name="destino" value="Cartagena">Cartagena</label>
+          <label class="pill"><input type="radio" name="destino" value="San Andrés">San Andrés</label>
+          <label class="pill"><input type="radio" name="destino" value="Santa Marta">Santa Marta</label>
+          <label class="pill"><input type="radio" name="destino" value="Otro">Otro destino</label>
+        </div>
+        <div class="other-input" id="destino-otro">
+          <input type="text" name="destino_otro" placeholder="¿A qué destino viajaste?">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿En qué temporada viajaste?</label>
+        <div class="pills" data-name="temporada">
+          <label class="pill"><input type="radio" name="temporada" value="Semana Santa">Semana Santa</label>
+          <label class="pill"><input type="radio" name="temporada" value="Vacaciones de junio">Vacaciones de junio</label>
+          <label class="pill"><input type="radio" name="temporada" value="Receso escolar (octubre)">Receso escolar (octubre)</label>
+          <label class="pill"><input type="radio" name="temporada" value="Diciembre">Diciembre</label>
+          <label class="pill"><input type="radio" name="temporada" value="Temporada baja">Temporada baja</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Cuál fue el presupuesto aproximado por persona?</label>
+        <div class="pills" data-name="presupuesto">
+          <label class="pill"><input type="radio" name="presupuesto" value="Menos de $2M">Menos de $2M</label>
+          <label class="pill"><input type="radio" name="presupuesto" value="$2M - $4M">$2M – $4M</label>
+          <label class="pill"><input type="radio" name="presupuesto" value="$4M - $6M">$4M – $6M</label>
+          <label class="pill"><input type="radio" name="presupuesto" value="Más de $6M">Más de $6M</label>
+          <label class="pill"><input type="radio" name="presupuesto" value="Prefiero no decir">Prefiero no decir</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+      <button class="btn btn-primary" onclick="nextStep()">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 5: Experiencia ==================== -->
+  <div class="step" data-step="4">
+    <div class="card">
+      <div class="step-label">Paso 5 de 5</div>
+      <h2 class="card-title">Tu experiencia con nosotros</h2>
+      <p class="card-desc">Último paso — queremos saber cómo fue la comunicación y el servicio.</p>
+
+      <div class="field">
+        <label class="field-label">¿Cómo calificarías la comunicación con Davolena (Daniela)?</label>
+        <div class="pills" data-name="comunicacion">
+          <label class="pill pill-check"><input type="checkbox" name="comunicacion" value="Rápida">Rápida</label>
+          <label class="pill pill-check"><input type="checkbox" name="comunicacion" value="Clara">Clara</label>
+          <label class="pill pill-check"><input type="checkbox" name="comunicacion" value="Siempre disponible">Siempre disponible</label>
+          <label class="pill pill-check"><input type="checkbox" name="comunicacion" value="Fácil de contactar">Fácil de contactar</label>
+          <label class="pill pill-check"><input type="checkbox" name="comunicacion" value="Podría mejorar">Podría mejorar</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Hubo algo que te sorprendió positivamente del servicio?</label>
+        <textarea name="sorpresa_positiva" placeholder="¿Qué te sorprendió gratamente?"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">¿Hay algo que podríamos mejorar?</label>
+        <textarea name="que_mejorar" placeholder="Tu opinión honesta nos ayuda a crecer..."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Del 0 al 10, ¿qué tanto nos recomendarías a un amigo o familiar?</label>
+        <div class="nps-row">
+          <button class="nps-btn" data-val="0" onclick="selectNPS(this)">0</button>
+          <button class="nps-btn" data-val="1" onclick="selectNPS(this)">1</button>
+          <button class="nps-btn" data-val="2" onclick="selectNPS(this)">2</button>
+          <button class="nps-btn" data-val="3" onclick="selectNPS(this)">3</button>
+          <button class="nps-btn" data-val="4" onclick="selectNPS(this)">4</button>
+          <button class="nps-btn" data-val="5" onclick="selectNPS(this)">5</button>
+          <button class="nps-btn" data-val="6" onclick="selectNPS(this)">6</button>
+          <button class="nps-btn" data-val="7" onclick="selectNPS(this)">7</button>
+          <button class="nps-btn" data-val="8" onclick="selectNPS(this)">8</button>
+          <button class="nps-btn" data-val="9" onclick="selectNPS(this)">9</button>
+          <button class="nps-btn" data-val="10" onclick="selectNPS(this)">10</button>
+        </div>
+        <div class="nps-labels">
+          <span>Nada probable</span>
+          <span>Muy probable</span>
+        </div>
+        <input type="hidden" name="nps" value="">
+      </div>
+
+      <div class="field">
+        <label class="field-label">Tu nombre</label>
+        <input type="text" name="nombre_cliente" placeholder="Tu nombre">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+      <button class="btn btn-primary" onclick="submitForm()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- ==================== THANK YOU ==================== -->
+  <div class="step" data-step="5">
+    <div class="thank-you">
+      <div class="thank-you-icon">✓</div>
+      <h2>¡Gracias!</h2>
+      <p>Tu opinión es muy valiosa para nosotros. Gracias por tomarte el tiempo de contarnos tu experiencia con Davolena Tours.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Sending overlay -->
+<div class="sending-overlay" id="sendingOverlay">
+  <div class="spinner"></div>
+  <div class="sending-text">Enviando tus respuestas...</div>
+</div>
+
+<script>
+// ===================== CONFIG =====================
+// IMPORTANTE: Reemplazar con la URL del Google Apps Script desplegado
+const SCRIPT_URL = 'TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI';
+// ==================================================
+
+let currentStep = 0;
+const totalSteps = 5;
+
+// Pill selection logic
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', function(e) {
+    const input = this.querySelector('input');
+    const isCheckbox = input && input.type === 'checkbox';
+    const isRadio = input && input.type === 'radio';
+
+    if (isRadio) {
+      // Deselect siblings
+      const name = input.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.pill').classList.remove('selected');
+      });
+      this.classList.add('selected');
+      input.checked = true;
+
+      // Show/hide "Otro" input
+      if (input.value === 'Otro' || input.value === 'Otro destino') {
+        const otherId = name + '-otro';
+        const otherEl = document.getElementById(otherId);
+        if (otherEl) otherEl.classList.add('show');
+      } else {
+        const otherId = name + '-otro';
+        const otherEl = document.getElementById(otherId);
+        if (otherEl) otherEl.classList.remove('show');
+      }
+    }
+
+    if (isCheckbox) {
+      input.checked = !input.checked;
+      this.classList.toggle('selected', input.checked);
+    }
+  });
+});
+
+// NPS selection
+function selectNPS(btn) {
+  document.querySelectorAll('.nps-btn').forEach(b => b.classList.remove('selected', 'low', 'mid', 'high'));
+  const val = parseInt(btn.dataset.val);
+  btn.classList.add('selected');
+  if (val <= 6) btn.classList.add('low');
+  else if (val <= 8) btn.classList.add('mid');
+  else btn.classList.add('high');
+  document.querySelector('input[name="nps"]').value = val;
+}
+
+// Navigation
+function nextStep() {
+  if (currentStep < totalSteps) {
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+    currentStep++;
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+    currentStep--;
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function updateProgress() {
+  document.querySelectorAll('.progress-segment').forEach(seg => {
+    const step = parseInt(seg.dataset.step);
+    seg.classList.remove('active', 'done');
+    if (step < currentStep) seg.classList.add('done');
+    else if (step === currentStep) seg.classList.add('active');
+  });
+}
+
+// Collect form data
+function collectData() {
+  const data = {};
+
+  // Radio buttons
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+    data[r.name] = r.value;
+  });
+
+  // "Otro" text fields
+  ['motivo_otro', 'como_llego_otro', 'destino_otro'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]`);
+    if (el && el.value.trim()) {
+      const base = name.replace('_otro', '');
+      if (data[base] === 'Otro' || data[base] === 'Otro destino') {
+        data[base] = el.value.trim();
+      }
+    }
+  });
+
+  // Checkboxes (multiple values)
+  const checkGroups = {};
+  document.querySelectorAll('input[type="checkbox"]:checked').forEach(c => {
+    if (!checkGroups[c.name]) checkGroups[c.name] = [];
+    checkGroups[c.name].push(c.value);
+  });
+  for (const [key, vals] of Object.entries(checkGroups)) {
+    data[key] = vals.join(', ');
+  }
+
+  // Select
+  document.querySelectorAll('select').forEach(s => {
+    if (s.value) data[s.name] = s.value;
+  });
+
+  // Text inputs & textareas
+  document.querySelectorAll('input[type="text"], textarea').forEach(t => {
+    if (t.value.trim() && !t.name.includes('_otro')) {
+      data[t.name] = t.value.trim();
+    }
+  });
+
+  // Hidden fields (NPS)
+  const nps = document.querySelector('input[name="nps"]');
+  if (nps && nps.value !== '') data.nps = nps.value;
+
+  // Timestamp
+  data.fecha_respuesta = new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' });
+
+  return data;
+}
+
+// Submit
+async function submitForm() {
+  const data = collectData();
+  const overlay = document.getElementById('sendingOverlay');
+  overlay.classList.add('show');
+
+  try {
+    if (SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbzwhl8O0MEx8RBNW5JJHjVQAQochMQcPgSndMJlaLYCL0f0EDecUO0yhdE7rDmdfXap4Q/exec') {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } else {
+      // Demo mode: log to console
+      console.log('Datos del cuestionario:', data);
+      await new Promise(r => setTimeout(r, 1200));
+    }
+  } catch (err) {
+    console.error('Error enviando:', err);
+  }
+
+  overlay.classList.remove('show');
+  // Go to thank you
+  document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+  currentStep = 5;
+  document.querySelector(`.step[data-step="5"]`).classList.add('active');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
